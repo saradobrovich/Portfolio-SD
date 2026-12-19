@@ -1,0 +1,122 @@
+// Portfolio Sara Dobrovich - stili del nuovo sito
+// Compila con: sass scss/style.scss css/style.css --style=compressed
+@use 'utility';
+$red: #B34245;
+$bg: #fef6f0;
+$text: #281515;
+$yellow: #E3A54F;
+$green: #89A253;
+$blue: #57899E;
+$cream: #f8e3d3;
+$serif: 'DM Serif Text', serif;
+$hand: 'Sour Gummy', cursive;
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: $bg; color: $text;
+  font-family: Inter, sans-serif; font-size: 20px; line-height: 1.6; letter-spacing: 1px;
+  overflow-x: hidden;
+}
+img { max-width: 100%; }
+main { overflow-x: clip; }
+a { color: $red; text-decoration: none; &:hover { text-decoration: underline; } }
+:focus-visible { outline: 3px solid $text; outline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; background: $red; color: $bg; padding: 10px 16px; border-radius: 8px; z-index: 100; &:focus { top: 12px; } }
+.wrap { max-width: 1112px; margin: 0 auto; padding: 0 24px; }
+.wrap--center { text-align: center; }
+
+// Titoli: la misura scala con lo schermo
+@each $s in 62, 52, 50, 46, 44, 42, 38 {
+  .fs-#{$s} { font-size: clamp(#{round($s * 0.62)}px, #{$s * 0.1}vw + 14px, #{$s}px); }
+}
+h1, h2, h3 { font-family: $serif; font-weight: 400; }
+
+// Menu
+.nav { border-bottom: 3px solid $red; font-size: 18px; font-weight: 500; position: relative; }
+.nav__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 56px; padding: 30px 24px; margin: 0; list-style: none; }
+.nav__list a[aria-current="page"] { text-decoration: underline; }
+.nav__toggle { display: none; background: none; border: 0; padding: 14px 20px; margin-left: auto; cursor: pointer; color: $red; font: inherit; font-weight: 600; }
+@media (max-width: 700px) {
+  .nav__toggle { display: block; }
+  .nav__list { display: none; flex-direction: column; align-items: center; gap: 14px; padding: 8px 24px 24px; }
+  .nav.is-open .nav__list { display: flex; }
+}
+
+// Bottoni
+.btn { cursor: pointer; transition: background .2s, color .2s; &:hover { background: $red !important; color: $bg !important; text-decoration: none; } }
+.form__submit { padding: 10px 28px; border: 3px solid $red; border-radius: 10px; background: transparent; color: $red; font: inherit; font-size: 19px; font-weight: 500; letter-spacing: 1px; }
+.hov { transition: transform .2s; &:hover { transform: scale(1.06); } }
+
+// Home: introduzione
+.intro-row { display: flex; flex-wrap: nowrap; gap: 40px; align-items: center; }
+.intro-photo { flex: 0 1 400px; min-width: 0; display: flex; justify-content: center; padding: 20px 30px; }
+@media (max-width: 760px) {
+  .intro-row { flex-direction: column; flex-wrap: wrap; }
+  .intro-photo { flex: 0 1 auto; width: 100%; max-width: 360px; }
+}
+.white-card { background: #fff; border-radius: 36px; box-shadow: 0 2px 0 rgba($text, .06); padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 56px); }
+
+// Come lavoro
+.steps { padding: 110px 0 120px; &__title { margin: 16px 0 64px; line-height: 1.15; color: $red; } }
+.steps__stack { position: relative; width: 100%; margin-top: 52px; height: 340px; transition: height .5s cubic-bezier(.4,0,.2,1); }
+.step { position: absolute; left: 0; right: 0; top: 0; height: 24px; border-radius: 0 28px 28px 28px; padding: 22px 44px 0; z-index: 1; box-shadow: 0 -4px 12px rgba($text, .12);
+  transition: height .5s cubic-bezier(.4,0,.2,1);
+  &.is-open { z-index: 20; }
+  &--1 { background: $red; color: $bg; }
+  &--2 { background: $yellow; color: $text; }
+  &--3 { background: $green; color: $text; }
+  &--4 { background: $blue; color: $text; }
+  &:nth-child(2) { z-index: 2; } &:nth-child(3) { z-index: 3; } &:nth-child(4) { z-index: 4; } &:nth-child(5) { z-index: 5; }
+  &.is-open { z-index: 20 !important; }
+}
+.step__tab { position: absolute; left: calc(var(--i) * 20%); top: -52px; width: calc(20% - 8px); height: 54px; border: 0; border-radius: 18px 18px 0 0; background: inherit; color: inherit; font-family: $serif; font-size: clamp(22px, 3.2vw, 38px); line-height: 52px; text-align: center; cursor: pointer; padding: 0; animation: tabIn .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * .18s); }
+.step__body { overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.step.is-open .step__body { opacity: 1; pointer-events: auto; }
+.step__head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; h3 { margin: 0; font-size: clamp(28px, 4vw, 38px); line-height: 1.1; } }
+.step__tag { font-size: 14px; font-weight: 600; border: 2px solid currentColor; border-radius: 20px; padding: 2px 14px; letter-spacing: 1px; white-space: nowrap; }
+.step__text { margin: 14px 0 0; font-size: 18px; line-height: 1.6; max-width: 760px; white-space: pre-line; }
+.step__nav { position: absolute; right: 28px; bottom: 20px; display: flex; gap: 10px; }
+.step__arrow { width: 42px; height: 42px; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+@keyframes tabIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@media (max-width: 700px) { .step { padding: 18px 22px 0; } .step__nav { right: 16px; bottom: 14px; } .step__text { font-size: 17px; padding-bottom: 56px; } }
+
+// Software
+.software { padding: 40px 0 100px; &__title { margin: 0 0 20px; color: $red; } &__intro { margin: 0 0 36px; } }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pill { cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; letter-spacing: 1px; padding: 8px 20px; border-radius: 20px; border: 1px solid transparent; color: $text;
+  &--all { background: $bg; border-color: $text; }
+  &--ads { background: $green; } &--design { background: $red; color: $bg; } &--content { background: $yellow; } &--coding { background: $blue; }
+  &[aria-pressed="true"] { outline: 3px solid $text; outline-offset: 2px; }
+}
+.marquee { overflow: hidden; margin: 72px 0 0; padding: 12px 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; align-items: center; width: max-content; animation: marq var(--dur, 108s) linear infinite; &:hover { animation-play-state: paused; } img { flex: 0 0 auto; height: 64px; width: auto; max-width: 120px; margin-right: 56px; } }
+@keyframes marq { from { transform: translateX(0); } to { transform: translateX(-12.5%); } }
+
+// Contatti e form
+.form { max-width: 560px; label { display: block; font-size: 18px; } .req { color: $red; }
+  input, textarea { display: block; width: 100%; margin: 6px 0 18px; padding: 12px 16px; font: inherit; font-size: 18px; letter-spacing: 1px; color: $text; background: $bg; border: 1px solid $text; border-radius: 10px; }
+  textarea { resize: vertical; margin-bottom: 22px; } }
+.form-message { margin: 14px 0 0; font-size: 16px; }
+// Chi sono: tooltip degli oggetti nella borsa
+.has-tip { cursor: pointer; > img.hov { filter: drop-shadow(0 3px 3px rgba($text, .35)); } }
+.tip { position: absolute; visibility: hidden; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.has-tip:hover .tip, .has-tip:focus-within .tip, .has-tip.is-open .tip { visibility: visible; opacity: 1; }
+.side { position: absolute; top: 50%; width: 220px; margin-top: -80px; border: 6px solid $bg; border-radius: 14px; display: block; }
+@media (max-width: 1250px) { .side { display: none; } }
+.zoom img { transition: transform .3s ease-in-out; } .zoom:hover img { transform: scale(1.08); }
+// Portfolio: caroselli
+.carousel { position: relative; }
+.carousel__btn { position: absolute; bottom: 12px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba($bg, .85); color: $text; font-size: 16px; line-height: 34px; text-align: center; cursor: pointer; transition: background .2s; &--prev { right: 54px; } &--next { right: 12px; } &:hover { background: $bg; } }
+.carousel__track { cursor: grab; display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+// Form: consenso privacy
+.form .form__check { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 22px; input { width: 22px; height: 22px; margin: 3px 0 0; flex: 0 0 22px; accent-color: $red; } label { font-size: 15px; line-height: 1.5; letter-spacing: .5px; } }
+// Pagina privacy
+.legal { padding: 80px 0 90px; &__wrap { max-width: 780px; } h2 { font-size: 30px; line-height: 1.2; margin: 44px 0 10px; color: $red; } p { margin: 0 0 14px; font-size: 18px; } &__date { font-size: 15px !important; opacity: .75; } }
+// Footer
+.footer__link { color: $bg; text-decoration: underline; }
+.footer { background: $red; color: $bg; padding: 28px 24px 36px; text-align: center; font-size: 15px; line-height: 1.6; p { margin: 0; font-size: 14px; & + p { margin-top: 6px; } } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .marquee__track { animation: none !important; } }
